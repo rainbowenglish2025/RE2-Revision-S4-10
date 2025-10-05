@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский для младших школьников</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4b6cb7;
+        }
+        .task {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 2px dashed #4b6cb7;
+            border-radius: 10px;
+            background-color: #f9f9ff;
+        }
+        h2 {
+            color: #4b6cb7;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .word-item {
+            background-color: #e6f2ff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .word-item:hover {
+            background-color: #cce5ff;
+            transform: scale(1.05);
+        }
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #aaa;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f8f8f8;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .image-item {
+            text-align: center;
+            cursor: pointer;
+        }
+        .image-item img {
+            max-width: 100%;
+            height: 80px;
+            object-fit: contain;
+        }
+        button {
+            background-color: #4b6cb7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #3a5795;
+        }
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .hidden {
+            display: none;
+        }
+        .memory-card {
+            width: 80px;
+            height: 80px;
+            perspective: 1000px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .memory-card-front {
+            background-color: #4b6cb7;
+            color: white;
+        }
+        .memory-card-back {
+            background-color: white;
+            color: #333;
+            transform: rotateY(180deg);
+            border: 2px solid #4b6cb7;
+        }
+        .memory-game {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .speaker-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0;
+            margin: 0;
+            color: #4b6cb7;
+        }
+        .audio-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Повторение английских слов</h1>
+        
+        <!-- Задание 1: Сопоставление слов и картинок -->
+        <div class="task" id="task1">
+            <h2>Задание 1: Сопоставь слова и картинки</h2>
+            <p>Перетащи слова к соответствующим картинкам. Нажми на 🔊, чтобы услышать слово.</p>
+            
+            <div class="word-list" id="wordList1">
+                <!-- Слова будут добавлены через JavaScript -->
+            </div>
+            
+            <div class="image-grid" id="imageGrid1">
+                <!-- Картинки будут добавлены через JavaScript -->
+            </div>
+            
+            <button onclick="checkTask1()">Проверить</button>
+            <div class="feedback" id="feedback1"></div>
+        </div>
+        
+        <!-- Задание 2: Заполни пропуски -->
+        <div class="task" id="task2">
+            <h2>Задание 2: Заполни пропуски в предложениях</h2>
+            <p>Выбери правильное слово для каждого предложения. Нажми на 🔊, чтобы услышать слово.</p>
+            
+            <div id="sentences">
+                <!-- Предложения будут добавлены через JavaScript -->
+            </div>
+            
+            <button onclick="checkTask2()">Проверить</button>
+            <div class="feedback" id="feedback2"></div>
+        </div>
+        
+        <!-- Задание 3: Игра "Память" -->
+        <div class="task" id="task3">
+            <h2>Задание 3: Игра "Память"</h2>
+            <p>Найди пары: слово и соответствующая картинка. Нажми на карточку, чтобы перевернуть её.</p>
+            
+            <div class="memory-game" id="memoryGame">
+                <!-- Карточки будут добавлены через JavaScript -->
+            </div>
+            
+            <button onclick="resetMemoryGame()">Начать заново</button>
+            <div id="memoryScore">Найди все пары!</div>
+        </div>
+        
+        <!-- Задание 4: Кроссворд -->
+        <div class="task" id="task4">
+            <h2>Задание 4: Кроссворд</h2>
+            <p>Реши кроссворд, используя изученные слова. Нажми на 🔊 рядом с подсказкой, чтобы услышать слово.</p>
+            
+            <div id="crossword">
+                <!-- Кроссворд будет добавлен через JavaScript -->
+            </div>
+            
+            <button onclick="checkCrossword()">Проверить</button>
+            <div class="feedback" id="feedback4"></div>
+        </div>
+        
+        <!-- Задание 5: Аудирование -->
+        <div class="task" id="task5">
+            <h2>Задание 5: Аудирование</h2>
+            <p>Нажми на кнопку, чтобы услышать слово, и выбери правильную картинку.</p>
+            
+            <div id="audioTask">
+                <!-- Аудио-задание будет добавлено через JavaScript -->
+            </div>
+            
+            <button onclick="checkAudioTask()">Проверить</button>
+            <div class="feedback" id="feedback5"></div>
+        </div>
+        
+        <!-- Задание 6: Диктант -->
+        <div class="task" id="task6">
+            <h2>Задание 6: Диктант</h2>
+            <p>Прослушай слово и напиши его в поле ниже.</p>
+            
+            <div class="audio-control">
+                <button onclick="playDictationWord()">🔊 Слушать слово</button>
+                <span id="dictationHint"></span>
+            </div>
+            
+            <input type="text" id="dictationInput" placeholder="Напиши слово здесь">
+            <button onclick="checkDictation()">Проверить</button>
+            <div class="feedback" id="feedback6"></div>
+        </div>
+    </div>
+
+    <script>
+        // Список слов для изучения
+        const words = [
+            { word: "bed", translation: "кровать", image: "🛏️" },
+            { word: "net", translation: "сеть", image: "🕸️" },
+            { word: "nest", translation: "гнездо", image: "🪺" },
+            { word: "tent", translation: "палатка", image: "⛺" },
+            { word: "ten", translation: "десять", image: "🔟" },
+            { word: "bell", translation: "колокольчик", image: "🔔" },
+            { word: "egg", translation: "яйцо", image: "🥚" },
+            { word: "belt", translation: "ремень", image: "👖" },
+            { word: "elf", translation: "эльф", image: "🧝" },
+            { word: "desk", translation: "парта", image: "🪑" },
+            { word: "pen", translation: "ручка", image: "🖊️" },
+            { word: "milk", translation: "молоко", image: "🥛" },
+            { word: "hill", translation: "холм", image: "⛰️" },
+            { word: "kid", translation: "ребенок", image: "👦" },
+            { word: "pig", translation: "свинья", image: "🐷" },
+            { word: "six", translation: "шесть", image: "6️⃣" },
+            { word: "wind", translation: "ветер", image: "💨" },
+            { word: "box", translation: "коробка", image: "📦" },
+            { word: "fox", translation: "лиса", image: "🦊" },
+            { word: "doll", translation: "кукла", image: "🪆" },
+            { word: "lorry", translation: "грузовик", image: "🚚" },
+            { word: "pond", translation: "пруд", image: "🌊" },
+            { word: "frog", translation: "лягушка", image: "🐸" },
+            { word: "dog", translation: "собака", image: "🐶" },
+            { word: "troll", translation: "тролль", image: "🧌" },
+            { word: "bus", translation: "автобус", image: "🚌" },
+            { word: "sun", translation: "солнце", image: "☀️" },
+            { word: "jug", translation: "кувшин", image: "🏺" },
+            { word: "mug", translation: "кружка", image: "☕" },
+            { word: "cup", translation: "чашка", image: "🥤" }
+        ];
+
+        // Функция для озвучки слов
+        function speakWord(word, rate = 0.8, pitch = 1.2) {
+            if ('speechSynthesis' in window) {
+                // Останавливаем любое текущее воспроизведение
+                speechSynthesis.cancel();
+                
+                // Создаем utterance
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = rate; // Немного медленнее для детей
+                utterance.pitch = pitch; // Более высокий голос
+                
+                // Пробуем найти детский голос
+                const voices = speechSynthesis.getVoices();
+                const childVoice = voices.find(voice => 
+                    voice.name.includes('Child') || 
+                    voice.name.includes('Kids') ||
+                    voice.name.includes('Young')
+                );
+                
+                if (childVoice) {
+                    utterance.voice = childVoice;
+                }
+                
+                // Воспроизводим
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Ваш браузер не поддерживает озвучку текста. Попробуйте использовать Chrome или Edge.");
+            }
+        }
+
+        // Инициализация заданий при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ждем загрузки голосов
+            speechSynthesis.getVoices();
+            setTimeout(() => {
+                initTask1();
+                initTask2();
+                initTask3();
+                initTask4();
+                initTask5();
+                initTask6();
+            }, 500);
+        });
+
+        // Задание 1: Сопоставление слов и картинок
+        function initTask1() {
+            const wordList = document.getElementById('wordList1');
+            const imageGrid = document.getElementById('imageGrid1');
+            
+            // Перемешиваем слова
+            const shuffledWords = [...words].sort(() => Math.random() - 0.5).slice(0, 8);
+            
+            // Добавляем слова
+            shuffledWords.forEach(item => {
+                const wordElement = document.createElement('div');
+                wordElement.className = 'word-item';
+                wordElement.dataset.word = item.word;
+                
+                const speakerBtn = document.createElement('button');
+                speakerBtn.className = 'speaker-btn';
+                speakerBtn.innerHTML = '🔊';
+                speakerBtn.onclick = () => speakWord(item.word);
+                
+                const wordText = document.createElement('span');
+                wordText.textContent = item.word;
+                
+                wordElement.appendChild(speakerBtn);
+                wordElement.appendChild(wordText);
+                wordElement.draggable = true;
+                wordElement.addEventListener('dragstart', handleDragStart);
+                wordList.appendChild(wordElement);
+            });
+            
+            // Добавляем картинки
+            shuffledWords.forEach(item => {
+                const imageElement = document.createElement('div');
+                imageElement.className = 'image-item';
+                
+                const img = document.createElement('div');
+                img.textContent = item.image;
+                img.style.fontSize = '40px';
+                
+                const dropZone = document.createElement('div');
+                dropZone.className = 'drop-zone';
+                dropZone.dataset.word = item.word;
+                dropZone.addEventListener('dragover', handleDragOver);
+                dropZone.addEventListener('drop', handleDrop);
+                
+                imageElement.appendChild(img);
+                imageElement.appendChild(dropZone);
+                imageGrid.appendChild(imageElement);
+            });
+        }
+
+        let draggedWord = null;
+
+        function handleDragStart(e) {
+            draggedWord = e.target.closest('.word-item');
+            e.dataTransfer.setData('text/plain', draggedWord.dataset.word);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const word = e.dataTransfer.getData('text/plain');
+            const dropZone = e.target.closest('.drop-zone');
+            
+            if (dropZone && !dropZone.hasChildNodes()) {
+                const wordElement = document.createElement('div');
+                wordElement.className = 'word-item';
+                
+                const speakerBtn = document.createElement('button');
+                speakerBtn.className = 'speaker-btn';
+                speakerBtn.innerHTML = '🔊';
+                speakerBtn.onclick = () => speakWord(word);
+                
+                const wordText = document.createElement('span');
+                wordText.textContent = word;
+                
+                wordElement.appendChild(speakerBtn);
+                wordElement.appendChild(wordText);
+                dropZone.appendChild(wordElement);
+            }
+        }
+
+        function checkTask1() {
+            const dropZones = document.querySelectorAll('#imageGrid1 .drop-zone');
+            let correct = 0;
+            let total = dropZones.length;
+            
+            dropZones.forEach(zone => {
+                const wordElement = zone.querySelector('.word-item');
+                if (wordElement && wordElement.dataset.word === zone.dataset.word) {
+                    correct++;
+                    zone.style.backgroundColor = '#d4edda';
+                } else {
+                    zone.style.backgroundColor = '#f8d7da';
+                }
+            });
+            
+            const feedback = document.getElementById('feedback1');
+            feedback.textContent = `Правильно: ${correct} из ${total}`;
+            feedback.className = 'feedback ' + (correct === total ? 'correct' : 'incorrect');
+            feedback.style.display = 'block';
+        }
+
+        // Задание 2: Заполни пропуски
+        function initTask2() {
+            const sentencesContainer = document.getElementById('sentences');
+            const sentences = [
+                { text: "I sleep in a ___.", answer: "bed" },
+                { text: "The bird lives in a ___.", answer: "nest" },
+                { text: "We go camping in a ___.", answer: "tent" },
+                { text: "The ___ rings at school.", answer: "bell" },
+                { text: "A chicken lays an ___.", answer: "egg" },
+                { text: "I write with a ___.", answer: "pen" },
+                { text: "I drink ___ for breakfast.", answer: "milk" },
+                { text: "The ___ is blowing strongly.", answer: "wind" },
+                { text: "The ___ is hiding under the bridge.", answer: "troll" },
+                { text: "The ___ shines in the sky.", answer: "sun" }
+            ];
+            
+            sentences.forEach(sentence => {
+                const sentenceElement = document.createElement('div');
+                sentenceElement.className = 'sentence';
+                sentenceElement.style.marginBottom = '15px';
+                sentenceElement.style.display = 'flex';
+                sentenceElement.style.alignItems = 'center';
+                sentenceElement.style.gap = '5px';
+                
+                const sentenceText = document.createElement('span');
+                sentenceText.textContent = sentence.text.replace('___', '');
+                
+                const select = document.createElement('select');
+                select.style.margin = '0 5px';
+                select.dataset.answer = sentence.answer;
+                
+                // Добавляем пустую опцию
+                const emptyOption = document.createElement('option');
+                emptyOption.value = '';
+                emptyOption.textContent = '___';
+                select.appendChild(emptyOption);
+                
+                // Добавляем варианты ответов
+                const options = [...words].sort(() => Math.random() - 0.5).slice(0, 4);
+                if (!options.some(opt => opt.word === sentence.answer)) {
+                    options[0] = words.find(w => w.word === sentence.answer);
+                }
+                
+                options.forEach(option => {
+                    const optionElement = document.createElement('option');
+                    optionElement.value = option.word;
+                    optionElement.textContent = option.word;
+                    select.appendChild(optionElement);
+                });
+                
+                const speakerBtn = document.createElement('button');
+                speakerBtn.className = 'speaker-btn';
+                speakerBtn.innerHTML = '🔊';
+                speakerBtn.onclick = () => {
+                    const selectedWord = select.value;
+                    if (selectedWord) {
+                        speakWord(selectedWord);
+                    }
+                };
+                
+                sentenceElement.appendChild(sentenceText);
+                sentenceElement.appendChild(select);
+                sentenceElement.appendChild(speakerBtn);
+                sentencesContainer.appendChild(sentenceElement);
+            });
+        }
+
+        function checkTask2() {
+            const selects = document.querySelectorAll('#sentences select');
+            let correct = 0;
+            let total = selects.length;
+            
+            selects.forEach(select => {
+                if (select.value === select.dataset.answer) {
+                    correct++;
+                    select.style.backgroundColor = '#d4edda';
+                } else {
+                    select.style.backgroundColor = '#f8d7da';
+                }
+            });
+            
+            const feedback = document.getElementById('feedback2');
+            feedback.textContent = `Правильно: ${correct} из ${total}`;
+            feedback.className = 'feedback ' + (correct === total ? 'correct' : 'incorrect');
+            feedback.style.display = 'block';
+        }
+
+        // Задание 3: Игра "Память"
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function initTask3() {
+            const memoryGame = document.getElementById('memoryGame');
+            memoryGame.innerHTML = '';
+            memoryCards = [];
+            flippedCards = [];
+            matchedPairs = 0;
+            
+            // Выбираем 8 случайных слов для игры
+            const selectedWords = [...words].sort(() => Math.random() - 0.5).slice(0, 8);
+            
+            // Создаем пары карточек
+            const cardPairs = [];
+            selectedWords.forEach(item => {
+                cardPairs.push({ type: 'word', content: item.word, match: item.image });
+                cardPairs.push({ type: 'image', content: item.image, match: item.word });
+            });
+            
+            // Перемешиваем карточки
+            const shuffledCards = cardPairs.sort(() => Math.random() - 0.5);
+            
+            // Создаем карточки
+            shuffledCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.index = index;
+                cardElement.dataset.type = card.type;
+                cardElement.dataset.content = card.content;
+                cardElement.dataset.match = card.match;
+                
+                const cardInner = document.createElement('div');
+                cardInner.className = 'memory-card-inner';
+                
+                const cardFront = document.createElement('div');
+                cardFront.className = 'memory-card-front';
+                cardFront.textContent = '?';
+                
+                const cardBack = document.createElement('div');
+                cardBack.className = 'memory-card-back';
+                
+                if (card.type === 'word') {
+                    cardBack.textContent = card.content;
+                    // Добавляем кнопку озвучки для слов
+                    const speakerBtn = document.createElement('button');
+                    speakerBtn.className = 'speaker-btn';
+                    speakerBtn.innerHTML = '🔊';
+                    speakerBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        speakWord(card.content);
+                    };
+                    cardBack.appendChild(speakerBtn);
+                    cardBack.appendChild(document.createTextNode(card.content));
+                } else {
+                    cardBack.textContent = card.content;
+                    cardBack.style.fontSize = '30px';
+                }
+                
+                cardInner.appendChild(cardFront);
+                cardInner.appendChild(cardBack);
+                cardElement.appendChild(cardInner);
+                
+                cardElement.addEventListener('click', flipCard);
+                memoryGame.appendChild(cardElement);
+                memoryCards.push(cardElement);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length < 2 && !this.classList.contains('flipped')) {
+                this.classList.add('flipped');
+                flippedCards.push(this);
+                
+                // Озвучиваем слово, если это карточка со словом
+                if (this.dataset.type === 'word') {
+                    speakWord(this.dataset.content);
+                }
+                
+                if (flippedCards.length === 2) {
+                    checkForMatch();
+                }
+            }
+        }
+
+        function checkForMatch() {
+            const card1 = flippedCards[0];
+            const card2 = flippedCards[1];
+            
+            const isMatch = 
+                (card1.dataset.type === 'word' && card2.dataset.type === 'image' && card1.dataset.content === card2.dataset.match) ||
+                (card1.dataset.type === 'image' && card2.dataset.type === 'word' && card1.dataset.match === card2.dataset.content);
+            
+            if (isMatch) {
+                matchedPairs++;
+                flippedCards = [];
+                
+                if (matchedPairs === 8) {
+                    document.getElementById('memoryScore').textContent = 'Поздравляем! Вы нашли все пары!';
+                    speakWord("Well done! You found all pairs!");
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        function resetMemoryGame() {
+            initTask3();
+            document.getElementById('memoryScore').textContent = 'Найди все пары!';
+        }
+
+        // Задание 4: Кроссворд
+        function initTask4() {
+            const crossword = document.getElementById('crossword');
+            crossword.innerHTML = `
+                <p>По горизонтали:</p>
+                <ol>
+                    <li>You sleep in it <button class="speaker-btn" onclick="speakWord('bed')">🔊</button> (3 letters)</li>
+                    <li>A baby goat <button class="speaker-btn" onclick="speakWord('kid')">🔊</button> (3 letters)</li>
+                    <li>You drink from it <button class="speaker-btn" onclick="speakWord('cup')">🔊</button> (3 letters)</li>
+                    <li>It shines during the day <button class="speaker-btn" onclick="speakWord('sun')">🔊</button> (3 letters)</li>
+                    <li>A farm animal that says "oink" <button class="speaker-btn" onclick="speakWord('pig')">🔊</button> (3 letters)</li>
+                </ol>
+                <p>По вертикали:</p>
+                <ol>
+                    <li>A number after nine <button class="speaker-btn" onclick="speakWord('ten')">🔊</button> (3 letters)</li>
+                    <li>A wild animal like a dog <button class="speaker-btn" onclick="speakWord('fox')">🔊</button> (3 letters)</li>
+                    <li>A small body of water <button class="speaker-btn" onclick="speakWord('pond')">🔊</button> (4 letters)</li>
+                    <li>A vehicle that carries many people <button class="speaker-btn" onclick="speakWord('bus')">🔊</button> (3 letters)</li>
+                    <li>You write with it <button class="speaker-btn" onclick="speakWord('pen')">🔊</button> (3 letters)</li>
+                </ol>
+                
+                <div style="display: grid; grid-template-columns: repeat(5, 40px); gap: 2px; margin: 20px 0;">
+                    ${Array.from({length: 25}, (_, i) => 
+                        `<input type="text" maxlength="1" style="width: 40px; height: 40px; text-align: center; font-size: 18px;" id="cell-${Math.floor(i/5)}-${i%5}">`
+                    ).join('')}
+                </div>
+                
+                <p><strong>Подсказка:</strong> Все слова из нашего списка! Нажми на 🔊, чтобы услышать слово.</p>
+            `;
+        }
+
+        function checkCrossword() {
+            // Правильные ответы для кроссворда
+            const solution = [
+                ['B', 'E', 'D', '', ''],
+                ['', '', '', '', ''],
+                ['K', 'I', 'D', '', ''],
+                ['', '', '', '', ''],
+                ['C', 'U', 'P', '', '']
+            ];
+            
+            let correct = 0;
+            let total = 0;
+            
+            for (let row = 0; row < 5; row++) {
+                for (let col = 0; col < 5; col++) {
+                    if (solution[row][col]) {
+                        total++;
+                        const cell = document.getElementById(`cell-${row}-${col}`);
+                        if (cell.value.toUpperCase() === solution[row][col]) {
+                            correct++;
+                            cell.style.backgroundColor = '#d4edda';
+                        } else {
+                            cell.style.backgroundColor = '#f8d7da';
+                        }
+                    }
+                }
+            }
+            
+            const feedback = document.getElementById('feedback4');
+            feedback.textContent = `Правильно: ${correct} из ${total}`;
+            feedback.className = 'feedback ' + (correct === total ? 'correct' : 'incorrect');
+            feedback.style.display = 'block';
+        }
+
+        // Задание 5: Аудирование
+        function initTask5() {
+            const audioTask = document.getElementById('audioTask');
+            audioTask.innerHTML = `
+                <p>Нажми на кнопку, чтобы услышать слово, и выбери правильную картинку:</p>
+                <button onclick="playWord()">🔊 Слушать слово</button>
+                <div class="image-grid" id="audioOptions" style="margin-top: 15px;">
+                    <!-- Варианты ответов будут добавлены через JavaScript -->
+                </div>
+                <input type="hidden" id="currentWord">
+            `;
+            
+            // Выбираем случайное слово
+            const randomWord = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('currentWord').value = randomWord.word;
+            
+            // Создаем варианты ответов
+            const optionsContainer = document.getElementById('audioOptions');
+            const options = [randomWord, ...words.filter(w => w !== randomWord).sort(() => Math.random() - 0.5).slice(0, 3)];
+            
+            options.sort(() => Math.random() - 0.5).forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'image-item';
+                optionElement.dataset.word = option.word;
+                
+                const img = document.createElement('div');
+                img.textContent = option.image;
+                img.style.fontSize = '40px';
+                
+                optionElement.appendChild(img);
+                optionElement.addEventListener('click', selectAudioOption);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function playWord() {
+            const word = document.getElementById('currentWord').value;
+            speakWord(word);
+        }
+
+        function selectAudioOption() {
+            const selectedWord = this.dataset.word;
+            const correctWord = document.getElementById('currentWord').value;
+            
+            // Сбрасываем выделение у всех вариантов
+            document.querySelectorAll('#audioOptions .image-item').forEach(item => {
+                item.style.border = 'none';
+            });
+            
+            // Подсвечиваем выбранный вариант
+            this.style.border = '2px solid #4b6cb7';
+            
+            // Проверяем ответ
+            if (selectedWord === correctWord) {
+                this.style.backgroundColor = '#d4edda';
+                speakWord("Correct! " + correctWord);
+            } else {
+                this.style.backgroundColor = '#f8d7da';
+                
+                // Подсвечиваем правильный ответ
+                document.querySelector(`#audioOptions .image-item[data-word="${correctWord}"]`).style.backgroundColor = '#d4edda';
+                speakWord("It's " + correctWord);
+            }
+        }
+
+        function checkAudioTask() {
+            const feedback = document.getElementById('feedback5');
+            feedback.textContent = 'Ответ проверен! Посмотрите на цветовую подсветку.';
+            feedback.className = 'feedback';
+            feedback.style.display = 'block';
+        }
+
+        // Задание 6: Диктант
+        let currentDictationWord = '';
+
+        function initTask6() {
+            // Выбираем случайное слово для диктанта
+            currentDictationWord = words[Math.floor(Math.random() * words.length)].word;
+            document.getElementById('dictationHint').textContent = `(слово из ${currentDictationWord.length} букв)`;
+        }
+
+        function playDictationWord() {
+            speakWord(currentDictationWord);
+        }
+
+        function checkDictation() {
+            const userInput = document.getElementById('dictationInput').value.toLowerCase().trim();
+            const feedback = document.getElementById('feedback6');
+            
+            if (userInput === currentDictationWord) {
+                feedback.textContent = 'Правильно! Молодец!';
+                feedback.className = 'feedback correct';
+                speakWord("Correct! " + currentDictationWord);
+            } else {
+                feedback.textContent = `Неправильно. Правильный ответ: ${currentDictationWord}`;
+                feedback.className = 'feedback incorrect';
+                speakWord("It's " + currentDictationWord);
+            }
+            feedback.style.display = 'block';
+            
+            // Выбираем новое слово для следующего диктанта
+            setTimeout(() => {
+                initTask6();
+                document.getElementById('dictationInput').value = '';
+                feedback.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
